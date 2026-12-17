@@ -26,7 +26,7 @@ const fontSets = {
   C: { name: 'C · Drafting (Archivo wide)', css: 'html[data-font=C]{--font-serif:"Archivo Variable",sans-serif;--font-sans:"Archivo Variable",sans-serif;--font-mono:"JetBrains Mono Variable",monospace}html[data-font=C] :is(.display,.heading,h1,h2){font-stretch:118%}' },
 };
 const path = Astro.url.pathname;
-const pageFont = path.startsWith('/projects/restaurant-hvac') ? 'B' : path.startsWith('/about') ? 'C' : path.startsWith('/projects/citygo') ? 'C' : 'A';
+const pageFont = 'C';
 const fontCss = Object.values(fontSets).map((f) => f.css).join('') + 'html{font-family:var(--font-sans)}';
 // Every tab reads "<Page> — Liu Ladniak" (the homepage already starts with the name).
 const fullTitle = title.startsWith('Liu Ladniak') || title.endsWith('Liu Ladniak') ? title : `${title} — Liu Ladniak`;
