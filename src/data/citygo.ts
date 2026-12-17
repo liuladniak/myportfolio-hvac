@@ -5,11 +5,12 @@ import checkout from "../assets/citygo/checkout.jpg";
 import dashboard from "../assets/citygo/dashboard-home.jpg";
 import newBooking from "../assets/citygo/new-booking.jpg";
 import team from "../assets/citygo/team.jpg";
+import milo from "../assets/citygo/milo.jpg";
 
 export const citygo = {
   description:
     "CityGo: a booking platform for a city-tours agency, with a storefront for travellers, a dashboard for staff and one shared API. A software side project by Liu Ladniak.",
-  lede: "A full-stack booking platform for a city tour agency: a storefront for travellers, a workspace for staff, one shared backend.",
+  lede: "A full-stack booking platform for a city tour agency: a storefront for travellers with an AI chat assistant, a workspace for staff, one shared backend.",
   note: "An independent project, designed and built from scratch. The apps are live; the bookings in the dashboard are demo data.",
   links: [
     { label: "Client app", href: "https://citygo.liuladniak.com" },
@@ -40,6 +41,18 @@ export const citygo = {
     { title: "Dashboard · New booking wizard", image: newBooking, alt: "Booking wizard on the guest details step with a live preview" },
     { title: "Dashboard · Team and guides", image: team, alt: "Team directory with a guide profile open" },
   ],
+  ai: {
+    kicker: "AI assistant",
+    heading: "Milo, the AI tour assistant",
+    intro: "Travellers ask in plain language; Milo answers and links to the right tour.",
+    image: milo as ImageMetadata | null,
+    alt: "Milo answering \"Can I swim on any tour?\" with beach options near Istanbul and a link to plan a private trip",
+    points: [
+      { title: "Grounded in live data", text: "The API picks matching tours from the database and sends them with the question, so Milo only suggests tours that exist." },
+      { title: "Python AI service", text: "FastAPI service calling the Google Gemini API, with a system prompt that keeps answers short and on topic." },
+      { title: "Guard rails", text: "Prompt-injection filter, rate limit, and a fallback to the contact page for bookings and refunds." },
+    ],
+  },
   architectureIntro: "Two apps on one server, one shared API, and a few services around it.",
   client: {
     kicker: "Client app",
@@ -49,7 +62,7 @@ export const citygo = {
       { title: "Find a tour", color: "#007aff", text: "Filter by category; each tour has a gallery, route map and reviews." },
       { title: "Choose a date", color: "#34c759", text: "Availability comes from the API, so dashboard changes show up live." },
       { title: "Pay in your currency", color: "#ff9500", text: "Three-step Stripe checkout; the server sets the final price." },
-      { title: "Chat assistant", color: "#af52de", text: "Milo, a rule-based assistant that suggests tours." },
+      { title: "AI chat assistant", color: "#af52de", text: "Milo answers questions and suggests real tours." },
       { title: "Your account", color: "#007aff", text: "Google or email sign-in, bookings, wishlist, photo reviews." },
       { title: "Travel guide", color: "#8e8e93", text: "Istanbul tips and help pages, before booking." },
     ],
@@ -68,6 +81,7 @@ export const citygo = {
     ],
   },
   hood: [
+    { area: "AI assistant", color: "#af52de", place: "Python FastAPI service on the Gemini API. The Node API scores tours against the question and passes the best matches as context." },
     { area: "Database", color: "#ff9500", place: "About 30 PostgreSQL tables on Supabase. A booking writes six tables in one transaction." },
     { area: "Payments & access", color: "#007aff", place: "Stripe Payment Intents with server-side pricing and signed webhooks. Supabase Auth plus role checks in the API." },
     { area: "Background jobs", color: "#af52de", place: "BullMQ sends emails in batches; scheduled jobs create tasks hourly and reminders at 07:00." },
@@ -77,7 +91,7 @@ export const citygo = {
   next: [
     { area: "Reliability", color: "#34c759", place: "Idempotent webhooks, server-side availability checks, email retries." },
     { area: "Quality", color: "#007aff", place: "Playwright end-to-end tests and CI checks." },
-    { area: "Product", color: "#af52de", place: "AI answers in Milo, grounded in live tour data." },
+    { area: "AI assistant", color: "#af52de", place: "Multi-turn chat, so Milo remembers the conversation." },
   ],
-  chips: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Supabase", "Stripe", "Redis", "Python", "Docker"],
+  chips: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Supabase", "Stripe", "Redis", "Python", "FastAPI", "Gemini API", "Docker"],
 };

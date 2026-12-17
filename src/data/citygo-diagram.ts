@@ -2,7 +2,7 @@
 export const diagram = {
   width: 1200,
   height: 660,
-  label: 'System design: travellers and staff reach Nginx Proxy Manager over HTTPS, which routes to the client app, the dashboard and one shared API on a single server. The API uses Supabase Postgres and Auth, Stripe, a Redis queue with a notifications worker. A GitHub Actions runner deploys it.',
+  label: 'System design: travellers and staff reach Nginx Proxy Manager over HTTPS, which routes to the client app, the dashboard and one shared API on a single server. The API uses Supabase Postgres and Auth, Stripe, a Redis queue with a notifications worker, and the Milo AI service, which calls the Gemini API. A GitHub Actions runner deploys it.',
   legend: 'Solid = requests and data · Dashed = deploys · Browsers also call Supabase Auth and Storage directly',
   zones: [
     { x: 20, y: 14, w: 780, h: 104, label: 'Browsers' },
@@ -24,6 +24,8 @@ export const diagram = {
     { x: 460, y: 516, w: 230, h: 64, title: 'Supabase Postgres', sub: 'about 30 tables · pooler' },
     { x: 710, y: 516, w: 170, h: 64, title: 'Stripe', sub: 'payment intents', kind: 'external' },
     { x: 1070, y: 516, w: 110, h: 64, title: 'Email', sub: 'SMTP · Brevo', kind: 'external' },
+    { x: 800, y: 372, w: 190, h: 56, title: 'Milo AI service', sub: 'Python · FastAPI' },
+    { x: 910, y: 516, w: 130, h: 64, title: 'Gemini API', sub: 'Google AI', kind: 'external' },
   ],
   edges: [
     { d: 'M270 100 V158', label: 'HTTPS', lx: 280, ly: 134 },
@@ -36,6 +38,8 @@ export const diagram = {
     { d: 'M760 308 H800', label: 'enqueue', lx: 780, ly: 270, anchor: 'middle' },
     { d: 'M950 308 H1010', label: 'job', lx: 980, ly: 270, anchor: 'middle' },
     { d: 'M1125 336 V516', label: 'SMTP', lx: 1135, ly: 430 },
+    { d: 'M760 400 H800', label: 'chat', lx: 780, ly: 392, anchor: 'middle' },
+    { d: 'M975 428 V516', label: 'prompt', lx: 985, ly: 484 },
     { d: 'M1000 100 V238', dashed: true, label: 'deploys', lx: 1010, ly: 175 },
   ],
 };
