@@ -13,81 +13,56 @@ export const restaurant = {
     "Case study: complete HVAC design for a 5,400 SF full-service restaurant in Pittsburgh, PA. Loads, rooftop units, kitchen exhaust, ductwork, controls, COMcheck and a Revit 2027 drawing set.",
   kicker: "Case study · RST-2026-01",
   heading: "Full-service restaurant, Pittsburgh PA",
-  lead:
-    "Complete HVAC design for a one-storey, 5,400 SF restaurant with a commercial kitchen: from design weather and load calculation to a revised, issued drawing set.",
+  lead: "Complete HVAC design for a 5,400 SF restaurant with a commercial kitchen, from loads to an issued drawing set.",
   note: "Self-initiated portfolio project. Not for construction.",
 
   snapshot: [
-    { label: "Building", value: "Full-service restaurant, A-2, one storey, ~5,400 SF, 295 occupants" },
-    { label: "Location", value: "Pittsburgh, PA · IECC climate zone 5A" },
-    { label: "Codes", value: "PA UCC: 2021 IMC, IFGC, IECC, IBC · NFPA 96 · ASHRAE 62.1 method" },
-    { label: "Systems", value: "3 gas/electric rooftop units, Type I hood with upblast exhaust, restroom exhaust, electric unit heaters" },
-    { label: "Role", value: "Sole designer: loads, selections, model, drawings, calculations" },
-    { label: "Tools", value: "Revit 2027, Carrier HAP 6.4, COMcheck-Web, Dynamo / Python" },
-    { label: "Issue", value: "Rev 1, December 17, 2026" },
+    { label: "Building", value: "Restaurant, A-2 · 5,400 SF" },
+    { label: "Location", value: "Pittsburgh, PA · CZ 5A" },
+    { label: "Codes", value: "2021 IMC · IECC · NFPA 96" },
+    { label: "Systems", value: "3 RTUs · Type I hood · 2 fans" },
+    { label: "Role", value: "Sole designer" },
+    { label: "Tools", value: "Revit 2027 · HAP 6.4 · COMcheck" },
+    { label: "Issue", value: "Rev 1 · Dec 17, 2026" },
   ],
 
   stats: [
-    { value: "30.1", unit: "tons", label: "calculated cooling (33.5 t installed)" },
-    { value: "3,450", unit: "cfm", label: "listed hood exhaust (5,500 if unlisted)" },
-    { value: "4,250", unit: "cfm", label: "outdoor air, building +360 cfm with hood on" },
-    { value: "+2%", unit: "", label: "envelope better than IECC 2021 (COMcheck pass)" },
+    { value: "30.1", unit: "tons", label: "cooling load" },
+    { value: "3,450", unit: "cfm", label: "hood exhaust" },
+    { value: "4,250", unit: "cfm", label: "outdoor air" },
+    { value: "Pass", unit: "", label: "COMcheck, IECC 2021" },
   ],
 
   brief:
-    "The floor plan comes from the NIST full-service restaurant reference model, which is based on the DOE commercial prototype. NIST published only plumbing, and the architecture had no heights, ceilings or wall assemblies. I rebuilt the architecture in Revit, designed the envelope to IECC 2021, and designed the complete HVAC system. Internal loads and schedules follow the DOE restaurant prototype.",
+    "Floor plan from the NIST / DOE full-service restaurant model. Architecture rebuilt in Revit, envelope designed to IECC 2021, HVAC designed from scratch.",
 
   challenges: [
     {
       n: "01",
-      title: "Kitchen exhaust without a make-up air unit",
-      problem:
-        "A 12'-9\" cooking line with a gas charbroiler needs a Type I hood. An unlisted hood sized from the IMC table would exhaust 5,500 cfm, and that air must be replaced.",
-      solution:
-        "A UL 710 listed wall canopy hood brings the exhaust to 3,450 cfm. Make-up air comes from the dining units' outdoor air (transfer through a doorless opening) plus 600 cfm on the kitchen unit, so no separate make-up air unit is needed. With the hood on, the building stays 360 cfm positive and the kitchen stays negative to the dining room.",
+      title: "Kitchen exhaust, no make-up air unit",
+      problem: "Gas charbroiler line: an unlisted hood would exhaust 5,500 cfm.",
+      solution: "UL 710 listed hood at 3,450 cfm; make-up air by transfer from dining plus 600 cfm on RTU-2. Building stays +360 cfm.",
     },
     {
       n: "02",
       title: "Dining humidity at part load",
-      problem:
-        "The dining units bring in about 50% outdoor air. On a humid, mild day the thermostat is satisfied early, the compressor cycles off, and the room drifts to 67–72% RH.",
-      solution:
-        "Hot-gas reheat on both dining units, controlled by a humidistat at 55% RH, also in unoccupied hours. The unit size was set by the dehumidification case, not peak cooling: a 12.5-ton unit holds the room, a 10-ton unit would leave it at ~66% RH.",
+      problem: "~50% outdoor air: on mild, humid days the room drifts to 67–72% RH.",
+      solution: "Hot-gas reheat at 55% RH. Units sized for dehumidification: 12.5 t holds the room, 10 t would not.",
     },
     {
       n: "03",
       title: "Code checks that moved equipment",
-      problem:
-        "The first roof layout put the grease exhaust outlet 2–3 ft from the parapet; IMC 506.3.13 asks for 10 ft. The slab edge insulation also fell short of IECC Table C402.1.3.",
-      solution:
-        "EF-1 was moved to 10 ft from the parapets and raised on a 24 in curb to discharge above the 42 in parapet, with the grease duct rerouted and the fan rechecked at 1.25 in wg. The slab edge went to R-15, loads were rerun, and the changes were issued as Revision 1.",
+      problem: "Grease fan outlet 2–3 ft from the parapet; IMC 506.3.13 asks for 10 ft.",
+      solution: "EF-1 moved to 10 ft on a 24 in curb, slab edge to R-15, loads rerun, issued as Revision 1.",
     },
   ],
 
-  process: [
-    { step: "Model & spaces", text: "Architecture rebuilt in Revit 2027; MEP model linked, 10 spaces and plenums defined." },
-    { step: "Loads", text: "Carrier HAP 6.4 loads of record (5 runs), cross-checked in Revit and against rules of thumb." },
-    { step: "Kitchen exhaust", text: "Cooking equipment basis, listed hood, grease duct, EF-1 and the building air balance." },
-    { step: "Equipment", text: "Three Carrier 48FE rooftop units selected for cooling, heating and dehumidification." },
-    { step: "Air distribution", text: "Diffusers, duct sizing and critical-path static pressure, checked by hand and in Revit." },
-    { step: "Drawings", text: "Eight-sheet set: plans, roof, sections, enlarged kitchen, details, schedules, controls." },
-    { step: "Controls & code", text: "Sequence of operations, IMC / IECC code log, COMcheck and the calculation package." },
-    { step: "Revision 1", text: "Review findings fixed in the model and issued with clouds and a revision log." },
-  ],
+  process: ["Model & spaces", "Loads (HAP)", "Kitchen exhaust", "RTU selection", "Duct design", "Drawing set", "Controls & COMcheck", "Revision 1"],
 
   checks: [
-    {
-      title: "Two load tools, one explained gap",
-      text: "Revit gave 19.7 tons against 29.3 in HAP. Each part of the 9.3-ton difference was traced: diner heat gain, outdoor air, glass solar, kitchen latent load, plenum and fan heat. HAP stays the tool of record.",
-    },
-    {
-      title: "Rules of thumb",
-      text: "About 180 SF/ton calculated, within the usual 150–250 SF/ton for full-service restaurants, at the dense end because of the high outdoor air.",
-    },
-    {
-      title: "Static pressure by hand",
-      text: "Critical paths were added up by hand and compared with the Revit pressure loss report. Design external static: 0.50 in wg for the rooftop units, 1.25 in wg for the hood fan.",
-    },
+    { title: "Two load tools", text: "HAP vs Revit: 9.3 t gap traced item by item." },
+    { title: "Rules of thumb", text: "~180 SF/ton, inside the 150–250 range." },
+    { title: "Static by hand", text: "Critical paths checked against the Revit report." },
   ],
 
   sheets: [
@@ -109,16 +84,15 @@ export const restaurant = {
     },
     {
       title: "HVAC calculation package",
-      text: "Design criteria, loads, ventilation, dehumidification, kitchen exhaust, equipment, ducts, static pressure, code log. HAP and Revit reports in the appendices.",
+      text: "Loads, ventilation, exhaust, equipment, ducts, code log; HAP and Revit reports.",
       ...files.calcs,
     },
     {
       title: "COMcheck, IECC 2021",
-      text: "Compliance certificate and inspection checklist: envelope and mechanical.",
+      text: "Certificate and inspection checklist.",
       ...files.comcheck,
     },
   ],
 
-  next:
-    "Next on the same building: plumbing (domestic water, sanitary and grease interceptor, gas), then fire protection.",
+  next: "Next on the same building: plumbing, then fire protection.",
 };

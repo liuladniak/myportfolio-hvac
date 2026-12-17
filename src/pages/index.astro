@@ -10,7 +10,9 @@ import SiteFootnote from '../components/SiteFootnote.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import FunFacts from '../components/FunFacts.astro';
 import Base from '../layouts/Base.astro';
-import planImage from '../assets/m101-plan.jpg';
+import { Picture } from 'astro:assets';
+import render from '../assets/render-3d.jpg';
+import StatRow from '../components/StatRow.astro';
 import citygoImage from '../assets/citygo-brand.svg';
 import m102 from '../assets/sheets/M-102.jpg';
 import m401 from '../assets/sheets/M-401.jpg';
@@ -29,7 +31,7 @@ const thumbs = [
 ---
 <Base title={home.title} description={home.description}>
   <SiteHeader pop compact>
-    <div class="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+    <div class="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10">
       <div class="max-w-[40rem]">
         <p class="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1">
           {home.tags.map((tag, i) => <span class:list={['mono-label', i === 0 ? 'font-medium text-signature' : 'text-muted']}>{tag}</span>)}
@@ -47,10 +49,10 @@ const thumbs = [
           <dt class="mono-label pt-0.5 text-muted">Based</dt><dd class="m-0 text-ink">{site.availability.location} · {site.availability.setup}</dd>
         </dl>
       </div>
-      <div class="ticks m-2 w-full max-w-[30rem] justify-self-center lg:justify-self-end">
-        <span aria-hidden="true" class="absolute -top-px right-5 z-10 block h-14 w-4 bg-signature [clip-path:polygon(0_0,100%_0,100%_100%,50%_80%,0_100%)]"></span>
-        <SheetFrame src={planImage} alt="HVAC floor plan of the restaurant: supply and return ductwork, diffusers and kitchen hood" sheet="M-101" title="HVAC floor plan, ductwork" widths={[480, 720, 960]} sizes="(min-width: 64rem) 30rem, 92vw" ratio={[1, 1]} position="50% 40%" loading="eager" href={`${files.drawings.href}#page=2`} />
-      </div>
+      <figure class="ticks m-2 w-full justify-self-center">
+        <div class="overflow-hidden rounded-[10px] border border-line bg-[#f8f5ee] shadow-card"><Picture src={render} alt="3D cutaway of the restaurant HVAC model: rooftop units, supply and return ductwork, kitchen hood and exhaust" widths={[480, 800, 1200]} sizes="(min-width: 64rem) 32rem, 92vw" formats={['avif', 'webp']} loading="eager" class="block h-auto w-full" /></div>
+        <figcaption class="mono-label mt-2 text-right text-muted">Restaurant HVAC · Revit 2027 model</figcaption>
+      </figure>
     </div>
   </SiteHeader>
   <main id="main">
@@ -60,17 +62,10 @@ const thumbs = [
       <p class="-mt-2 mb-8 max-w-[40rem] text-[clamp(1.0625rem,2vw,1.25rem)] leading-snug tracking-tight text-body">{restaurant.lead}</p>
 
       <article class="card-lift overflow-hidden">
-        <ul class="m-0 grid list-none grid-cols-2 border-b border-line p-0 lg:grid-cols-4">
-          {restaurant.stats.map((stat) => (
-            <li class="border-line px-5 py-5 sm:px-6 [&:nth-child(odd)]:border-r lg:border-r lg:last:border-r-0 [&:nth-child(-n+2)]:border-b lg:[&:nth-child(-n+2)]:border-b-0">
-              <p class="m-0 font-serif text-[clamp(1.75rem,3vw,2.25rem)] font-semibold leading-none tracking-tight text-ink">{stat.value}<span class="ml-1 font-sans text-sm font-medium text-muted">{stat.unit}</span></p>
-              <p class="m-0 mt-2 text-[13px] leading-snug text-muted">{stat.label}</p>
-            </li>
-          ))}
-        </ul>
+        <div class="border-b border-line"><StatRow stats={restaurant.stats} /></div>
         <div class="grid gap-8 p-6 sm:p-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <p class="mb-5 max-w-[32rem] leading-[1.7] text-body">Three rooftop units, a listed kitchen hood with make-up air by transfer, hot-gas reheat for dining humidity, and a code check that moved the exhaust fan. Issued as an eight-sheet Revit set with a 97-page calculation package.</p>
+            <p class="mb-5 max-w-[32rem] leading-[1.7] text-body">3 rooftop units, a kitchen hood without a make-up air unit, and dehumidification for the dining room. 8 sheets, 97-page calc package.</p>
             <div class="mb-6"><Chips items={['Carrier HAP 6.4', 'Revit 2027', 'COMcheck', 'IMC 2021', 'IECC 2021']} /></div>
             <div class="flex flex-wrap gap-3">
               <Button href={caseHref}>Read the case study</Button>
@@ -95,7 +90,7 @@ const thumbs = [
     <section id="other" class="wrap scroll-mt-6 pt-16 sm:pt-24">
       <h3 class="mono-label mb-4 text-muted">Other work</h3>
       <ul class="m-0 grid list-none gap-5 p-0">
-        {otherProjects.map((project) => <li><OtherProject {...project} external linkLabel="See the CityGo case study ↗" image={citygoImage} imageAlt="Illustration of the Istanbul skyline at sunset with a map pin" /></li>)}
+        {otherProjects.map((project) => <li><OtherProject {...project} linkLabel="See the project →" image={citygoImage} imageAlt="Illustration of the Istanbul skyline at sunset with a map pin" /></li>)}
       </ul>
     </section>
 
