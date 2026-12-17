@@ -5,6 +5,7 @@ import checkout from "../assets/citygo/checkout.jpg";
 import dashboard from "../assets/citygo/dashboard-home.jpg";
 import newBooking from "../assets/citygo/new-booking.jpg";
 import team from "../assets/citygo/team.jpg";
+import milo from "../assets/citygo/milo.jpg";
 
 export const citygo = {
   description:
@@ -44,8 +45,8 @@ export const citygo = {
     kicker: "AI assistant",
     heading: "Milo, the AI tour assistant",
     intro: "Travellers ask in plain language; Milo answers and links to the right tour.",
-    image: null as ImageMetadata | null,
-    alt: "Chat window with Milo recommending an Istanbul tour with price, duration and a link",
+    image: milo as ImageMetadata | null,
+    alt: "Milo chat window with a greeting, quick questions and an Ask Milo box",
     points: [
       { title: "Grounded in live data", text: "The API picks matching tours from the database and sends them with the question, so Milo only suggests tours that exist." },
       { title: "Python AI service", text: "FastAPI service calling the Google Gemini API, with a system prompt that keeps answers short and on topic." },
