@@ -13,7 +13,7 @@ import { Picture } from 'astro:assets';
 import render from '../assets/render-3d.jpg';
 import StatRow from '../components/StatRow.astro';
 import citygoImage from '../assets/citygo/browse.jpg';
-import heroImage from '../assets/home-hero.svg';
+import HeroVisual from '../components/HeroVisual.astro';
 import { home, otherProjects, site } from '../data/site';
 import { files, restaurant } from '../data/restaurant';
 
@@ -23,7 +23,7 @@ const caseHref = '/projects/restaurant-hvac';
 ---
 <Base title={home.title} description={home.description}>
   <SiteHeader pop compact>
-    <div class="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
+    <div class="grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-12">
       <div class="max-w-[40rem]">
         <p class="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1">
           {home.tags.map((tag, i) => <span class:list={['mono-label', i === 0 ? 'font-medium text-signature' : 'text-muted']}>{tag}</span>)}
@@ -33,7 +33,6 @@ const caseHref = '/projects/restaurant-hvac';
         <p class="mb-6 max-w-[34rem] text-base leading-[1.85] text-body" set:html={summary} />
         <div class="flex flex-wrap gap-3">
           <Button href={caseHref}>Read the case study</Button>
-          <Button href={files.drawings.href} variant="secondary" external>View drawings ↗</Button>
           {site.cv && <Button href={site.cv} variant="secondary" external>View CV ↗</Button>}
         </div>
         {site.cv && <p class="mb-0 mt-3 text-sm"><a href={site.cv} download class="font-medium text-muted hover:text-ink">Download CV (PDF) ↓</a></p>}
@@ -42,13 +41,7 @@ const caseHref = '/projects/restaurant-hvac';
           <dt class="mono-label pt-0.5 text-muted">Based</dt><dd class="m-0 text-ink">{site.availability.location} · {site.availability.setup}</dd>
         </dl>
       </div>
-      <div class="ticks m-2 w-full max-w-[15rem] justify-self-center sm:max-w-[18rem] lg:justify-self-end">
-        <span aria-hidden="true" class="absolute -top-px right-5 z-10 block h-14 w-4 bg-signature [clip-path:polygon(0_0,100%_0,100%_100%,50%_80%,0_100%)]"></span>
-        <figure class="m-0 overflow-hidden rounded-[10px] border border-line bg-white shadow-card">
-          <!-- Line-art SVG; a plain <img> because astro:assets does not resize SVGs. -->
-          <img src={heroImage.src} alt={home.heroImage.alt} width="459" height="572" fetchpriority="high" decoding="async" class="block aspect-[4/5] w-full object-contain object-center p-3 mix-blend-multiply" />
-        </figure>
-      </div>
+      <HeroVisual variant={(process.env.HERO ?? 'blueprint') as 'blueprint'} />
     </div>
   </SiteHeader>
   <main id="main">
