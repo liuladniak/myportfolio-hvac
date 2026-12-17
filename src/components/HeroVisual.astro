@@ -1,66 +1,31 @@
 ---
-// Home hero picture. Three looks to choose from; `variant` picks one.
+// Home hero picture: three plotted sheets from the Rev 1 set, fanned, with a magnified detail of the kitchen hood.
 import { Picture } from 'astro:assets';
-import blueprint from '../assets/hero-blueprint.jpg';
+import detail from '../assets/hero-detail-kh1.jpg';
 import m101 from '../assets/sheets/M-101.jpg';
 import m401 from '../assets/sheets/M-401.jpg';
 import m601 from '../assets/sheets/M-601.jpg';
 
-interface Props { variant?: 'blueprint' | 'sheets' | 'titleblock' }
-const { variant = 'blueprint' } = Astro.props;
-const stats = [['30.1 t', 'cooling'], ['3,450 cfm', 'hood exhaust'], ['8 sheets', 'Rev 1 set']];
+const sheets: [ImageMetadata, string, string][] = [
+  [m601, 'M-601', 'right-0 top-0 w-[74%] rotate-[4deg]'],
+  [m101, 'M-101', 'left-0 top-[9%] w-[74%] -rotate-[5deg]'],
+  [m401, 'M-401', 'left-[9%] top-[24%] w-[80%] -rotate-[1deg]'],
+];
 ---
-{variant === 'blueprint' && (
-  <figure class="ticks m-2 w-full">
-    <div class="relative overflow-hidden rounded-[10px] border border-brand-deep bg-brand shadow-card">
-      <Picture src={blueprint} alt="Enlarged kitchen HVAC plan in white line on blue: Type I hood, grease duct, supply trunk and diffusers" widths={[480, 800, 1200]} sizes="(min-width: 64rem) 34rem, 92vw" formats={['avif', 'webp']} loading="eager" class="block aspect-[4/3] h-auto w-full object-cover object-[30%_50%]" />
-      <div class="absolute inset-x-0 bottom-0 grid grid-cols-3 border-t border-white/25 bg-brand-deep/85 text-white backdrop-blur-sm">
-        {stats.map(([v, l], i) => (
-          <div class:list={['px-4 py-3', i > 0 && 'border-l border-white/20']}>
-            <p class="m-0 font-mono text-[15px] font-medium">{v}</p>
-            <p class="mono-label m-0 mt-0.5 text-white/70">{l}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-    <figcaption class="mono-label mt-2 text-right text-muted">M-401 · Enlarged kitchen HVAC plan</figcaption>
-  </figure>
-)}
-
-{variant === 'sheets' && (
-  <figure class="relative m-0 h-[22rem] w-full sm:h-[26rem]" aria-label="Three sheets from the restaurant HVAC drawing set">
-    {[[m101, 'M-101', '-rotate-6 left-0 top-6'], [m601, 'M-601', 'rotate-3 right-0 top-0'], [m401, 'M-401', '-rotate-1 left-[8%] top-[22%]']].map(([src, id, pos]) => (
-      <div class:list={['absolute w-[82%] overflow-hidden rounded-md border border-line bg-white p-1.5 shadow-[0_10px_30px_rgb(42_33_24/0.18)]', pos as string]}>
-        <Picture src={src as ImageMetadata} alt={`Sheet ${id}`} widths={[480, 800]} sizes="(min-width: 64rem) 28rem, 80vw" formats={['avif', 'webp']} loading="eager" class="block h-auto w-full" />
+<figure class="relative m-0 w-full" aria-label="Sheets M-101, M-401 and M-601 from the restaurant HVAC drawing set">
+  <div class="relative aspect-[5/4] w-full">
+    {sheets.map(([src, id, pos]) => (
+      <div class:list={['absolute overflow-hidden rounded-[4px] border border-[#d6d0bd] bg-white p-1 shadow-[0_14px_34px_rgb(42_33_24/0.16),0_2px_6px_rgb(42_33_24/0.08)]', pos]}>
+        <Picture src={src} alt={`Sheet ${id}`} widths={[480, 800, 1100]} sizes="(min-width: 64rem) 30rem, 80vw" formats={['avif', 'webp']} loading="eager" class="block h-auto w-full" />
       </div>
     ))}
-  </figure>
-)}
-
-{variant === 'titleblock' && (
-  <figure class="ticks m-2 w-full">
-    <div class="grid overflow-hidden rounded-[10px] border border-ink/70 bg-white font-mono text-ink shadow-card [background-image:linear-gradient(rgb(28_47_120/0.06)_1px,transparent_1px),linear-gradient(90deg,rgb(28_47_120/0.06)_1px,transparent_1px)] [background-size:24px_24px]">
-      <div class="grid grid-cols-[1fr_auto] border-b border-ink/70">
-        <div class="p-5">
-          <p class="mono-label m-0 text-muted">Discipline</p>
-          <p class="m-0 mt-1 font-sans text-3xl font-bold tracking-tight text-brand">HVAC DESIGN</p>
-          <p class="m-0 mt-1 text-xs text-body">Commercial · US codes · Revit MEP</p>
-        </div>
-        <div class="grid place-items-center border-l border-ink/70 px-6">
-          <p class="mono-label m-0 text-muted">Sheet</p>
-          <p class="m-0 font-sans text-4xl font-bold">M-000</p>
-        </div>
+    <!-- Magnified detail: KH-1 hood and grease duct from M-401. -->
+    <div class="absolute bottom-[2%] right-[1%] w-[38%]">
+      <div class="aspect-square overflow-hidden rounded-full border-[3px] border-white bg-white shadow-[0_12px_30px_rgb(42_33_24/0.25)] ring-1 ring-[#d6d0bd]">
+        <Picture src={detail} alt="Detail of the Type I kitchen hood KH-1 and its 20 in grease duct" widths={[300, 500]} sizes="14rem" formats={['avif', 'webp']} loading="eager" class="block h-full w-full object-cover" />
       </div>
-      <ul class="m-0 grid list-none grid-cols-2 p-0 text-xs">
-        {['Loads · Carrier HAP', 'Kitchen exhaust · NFPA 96', 'RTU selection', 'Duct design', 'Controls / SOO', 'COMcheck · IECC'].map((t, i) => (
-          <li class:list={['border-ink/30 px-5 py-3', i % 2 === 1 && 'border-l', i > 1 && 'border-t']}>{t}</li>
-        ))}
-      </ul>
-      <div class="grid grid-cols-3 border-t border-ink/70 text-[11px]">
-        {[['Project', 'RST-2026-01'], ['Issue', 'Rev 1'], ['Status', 'Open to work']].map(([k, v], i) => (
-          <div class:list={['px-5 py-3', i > 0 && 'border-l border-ink/70']}><p class="mono-label m-0 text-muted">{k}</p><p class="m-0 mt-0.5 font-medium">{v}</p></div>
-        ))}
-      </div>
+      <p class="mono-label m-0 mt-2 whitespace-nowrap text-center text-muted">KH-1 · Type I hood</p>
     </div>
-  </figure>
-)}
+  </div>
+  <figcaption class="mono-label mt-3 flex items-center gap-2 text-muted"><span class="inline-block size-1.5 rounded-full bg-brand"></span>Rev 1 drawing set · 8 sheets · Revit 2027</figcaption>
+</figure>
