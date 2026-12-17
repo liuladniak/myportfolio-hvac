@@ -1,0 +1,49 @@
+---
+import { Picture } from 'astro:assets';
+
+// A drawing shown like a plotted sheet: the image on white, with a title-block strip underneath.
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  sheet: string;
+  title: string;
+  meta?: string;
+  widths: number[];
+  sizes: string;
+  /** Width : height of the frame; the image is cropped to it. Leave out to show the whole image. */
+  ratio?: [number, number];
+  position?: string;
+  loading?: 'eager' | 'lazy';
+  href?: string;
+}
+const { src, alt, sheet, title, meta, widths, sizes, ratio, position = 'center', loading = 'lazy', href } = Astro.props;
+const width = Math.max(...widths);
+const height = ratio ? Math.round((width * ratio[1]) / ratio[0]) : Math.round((width * src.height) / src.width);
+const Tag = href ? 'a' : 'div';
+---
+<figure class="m-0 overflow-hidden rounded-[6px] border border-[#cfc8b2] bg-white shadow-card">
+  <Tag href={href} target={href ? '_blank' : undefined} rel={href ? 'noreferrer' : undefined} class="group block bg-[#fdfcf8]" style={ratio ? `aspect-ratio:${ratio[0]}/${ratio[1]}` : undefined}>
+    <Picture
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      widths={widths}
+      sizes={sizes}
+      fit={ratio ? 'cover' : 'contain'}
+      position={/^[a-z ]+$/.test(position) ? position : 'center'}
+      formats={['avif', 'webp']}
+      loading={loading}
+      pictureAttributes={{ class: 'block h-full w-full' }}
+      class="block h-full w-full object-cover mix-blend-multiply transition-opacity group-hover:opacity-85"
+      style={`object-position:${position}`}
+    />
+  </Tag>
+  <figcaption class="grid grid-cols-[1fr_auto] items-stretch border-t-2 border-ink text-ink">
+    <span class="min-w-0 px-3 py-2">
+      <span class="mono-label block truncate text-[10px] text-muted">{meta ?? 'Full-service restaurant · Rev 1'}</span>
+      <span class="block text-[12px] font-semibold uppercase leading-tight tracking-wide">{title}</span>
+    </span>
+    <span class="flex items-center border-l border-ink px-3 font-mono text-base font-semibold tracking-tight sm:text-lg">{sheet}</span>
+  </figcaption>
+</figure>

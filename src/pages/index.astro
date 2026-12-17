@@ -1,25 +1,35 @@
 ---
 import Button from '../components/Button.astro';
-import FeaturedProject from '../components/FeaturedProject.astro';
+import Chips from '../components/Chips.astro';
 import H2 from '../components/H2.astro';
 import OtherProject from '../components/OtherProject.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import ContactSection from '../components/ContactSection.astro';
+import SheetFrame from '../components/SheetFrame.astro';
 import SiteFootnote from '../components/SiteFootnote.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import FunFacts from '../components/FunFacts.astro';
 import Base from '../layouts/Base.astro';
-import heroImage from '../assets/home-hero.svg';
+import planImage from '../assets/m101-plan.jpg';
+import citygoImage from '../assets/citygo-brand.svg';
+import m102 from '../assets/sheets/M-102.jpg';
+import m401 from '../assets/sheets/M-401.jpg';
+import m601 from '../assets/sheets/M-601.jpg';
 import { home, otherProjects, site } from '../data/site';
+import { files, restaurant } from '../data/restaurant';
 
-const { work } = home;
-// Highlighted phrases in the hero summary (content is static, so set:html is safe).
-   // Text wrapped in ==double equals== in home.summary becomes a yellow highlight.
-   const summary = home.summary.replace(/==(.+?)==/g, '<mark class="marker">$1</mark>');
+// Text wrapped in ==double equals== in home.summary becomes a yellow highlight (static content, so set:html is safe).
+const summary = home.summary.replace(/==(.+?)==/g, '<mark class="marker">$1</mark>');
+const caseHref = '/projects/restaurant-hvac';
+const thumbs = [
+  { src: m102, id: 'M-102', title: 'Roof' },
+  { src: m401, id: 'M-401', title: 'Kitchen' },
+  { src: m601, id: 'M-601', title: 'Schedules' },
+];
 ---
 <Base title={home.title} description={home.description}>
   <SiteHeader pop compact>
-    <div class="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
+    <div class="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
       <div class="max-w-[40rem]">
         <p class="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1">
           {home.tags.map((tag, i) => <span class:list={['mono-label', i === 0 ? 'font-medium text-signature' : 'text-muted']}>{tag}</span>)}
@@ -28,44 +38,65 @@ const { work } = home;
         <p class="mb-4 mt-3 text-[clamp(1.0625rem,2vw,1.25rem)] leading-snug tracking-tight text-body">{home.tagline}</p>
         <p class="mb-6 max-w-[34rem] text-base leading-[1.85] text-body" set:html={summary} />
         <div class="flex flex-wrap gap-3">
-          {home.actions.map((action, i) => <Button href={action.href} variant={i === 0 ? 'primary' : 'secondary'} external={'external' in action}>{action.label}</Button>)}
+          <Button href={caseHref}>Read the case study</Button>
+          <Button href={files.drawings.href} variant="secondary" external>View drawings ↗</Button>
+          {site.cv && <Button href={site.cv} variant="secondary" external>View CV</Button>}
         </div>
         <dl class="m-0 mt-7 grid max-w-[34rem] gap-x-6 gap-y-2 border-t border-line pt-4 text-sm sm:grid-cols-[5.5rem_1fr]">
           <dt class="mono-label pt-0.5 text-muted">{home.skills.label}</dt><dd class="m-0 text-ink">{home.skills.text}</dd>
-          <dt class="mono-label pt-0.5 text-muted">Based</dt><dd class="m-0 text-ink">{site.availability.location} · {site.availability.setup} · {site.availability.timezone}</dd>
+          <dt class="mono-label pt-0.5 text-muted">Based</dt><dd class="m-0 text-ink">{site.availability.location} · {site.availability.setup}</dd>
         </dl>
       </div>
-      <div class="ticks m-2 w-full max-w-[15rem] justify-self-center sm:max-w-[18rem] lg:justify-self-end">
-        <!-- Bookmark ribbon in the signature colour: the one deliberate pop of colour on the page. -->
+      <div class="ticks m-2 w-full max-w-[30rem] justify-self-center lg:justify-self-end">
         <span aria-hidden="true" class="absolute -top-px right-5 z-10 block h-14 w-4 bg-signature [clip-path:polygon(0_0,100%_0,100%_100%,50%_80%,0_100%)]"></span>
-        <figure class="m-0 overflow-hidden rounded-[10px] border border-line bg-white shadow-card">
-          <!-- Line-art SVG traced to a single path on a transparent ground; a plain <img> because astro:assets does not resize SVGs. -->
-          <img src={heroImage.src} alt={home.heroImage.alt} width="459" height="572" fetchpriority="high" decoding="async" class="block aspect-[4/5] w-full object-contain object-center p-3 mix-blend-multiply" />
-        </figure>
+        <SheetFrame src={planImage} alt="HVAC floor plan of the restaurant: supply and return ductwork, diffusers and kitchen hood" sheet="M-101" title="HVAC floor plan, ductwork" widths={[480, 720, 960]} sizes="(min-width: 64rem) 30rem, 92vw" ratio={[1, 1]} position="50% 40%" loading="eager" href={`${files.drawings.href}#page=2`} />
       </div>
     </div>
   </SiteHeader>
   <main id="main">
-    <section id="overview" class="wrap scroll-mt-6 pt-12 sm:pt-16">
-      <SectionTitle>{home.facts.kicker}</SectionTitle>
-      <H2>{home.facts.heading}</H2>
-      <FunFacts items={home.facts.items} />
-    </section>
+    <section id="work" class="wrap scroll-mt-6 pt-12 sm:pt-16">
+      <SectionTitle>Featured project</SectionTitle>
+      <H2>{restaurant.heading}</H2>
+      <p class="-mt-2 mb-8 max-w-[40rem] text-[clamp(1.0625rem,2vw,1.25rem)] leading-snug tracking-tight text-body">{restaurant.lead}</p>
 
-    <section id="work" class="scroll-mt-6">
-      <div class="wrap pt-16 sm:pt-24">
-        <SectionTitle>{work.kicker}</SectionTitle>
-        <H2>{work.heading}</H2>
-        <p class="-mt-2 mb-8 max-w-[36rem] text-[clamp(1.0625rem,2vw,1.25rem)] leading-snug tracking-tight text-body">{work.intro}</p>
-        <FeaturedProject project={work.primary} />
-
-        <div class="mt-12">
-          <h3 class="mono-label mb-4 text-muted">{work.moreLabel}</h3>
-          <ul class="grid gap-5 md:auto-cols-fr md:grid-flow-col">
-            {otherProjects.map((project, i) => <li><OtherProject {...project} index={String(i + 2).padStart(2, '0')} /></li>)}
+      <article class="card-lift overflow-hidden">
+        <ul class="m-0 grid list-none grid-cols-2 border-b border-line p-0 lg:grid-cols-4">
+          {restaurant.stats.map((stat) => (
+            <li class="border-line px-5 py-5 sm:px-6 [&:nth-child(odd)]:border-r lg:border-r lg:last:border-r-0 [&:nth-child(-n+2)]:border-b lg:[&:nth-child(-n+2)]:border-b-0">
+              <p class="m-0 font-serif text-[clamp(1.75rem,3vw,2.25rem)] font-semibold leading-none tracking-tight text-ink">{stat.value}<span class="ml-1 font-sans text-sm font-medium text-muted">{stat.unit}</span></p>
+              <p class="m-0 mt-2 text-[13px] leading-snug text-muted">{stat.label}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="grid gap-8 p-6 sm:p-8 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <p class="mb-5 max-w-[32rem] leading-[1.7] text-body">Three rooftop units, a listed kitchen hood with make-up air by transfer, hot-gas reheat for dining humidity, and a code check that moved the exhaust fan. Issued as an eight-sheet Revit set with a 97-page calculation package.</p>
+            <div class="mb-6"><Chips items={['Carrier HAP 6.4', 'Revit 2027', 'COMcheck', 'IMC 2021', 'IECC 2021']} /></div>
+            <div class="flex flex-wrap gap-3">
+              <Button href={caseHref}>Read the case study</Button>
+              <Button href="/projects/restaurant-hvac#downloads" variant="secondary">Downloads</Button>
+            </div>
+          </div>
+          <ul class="m-0 grid list-none grid-cols-3 gap-3 self-center p-0">
+            {thumbs.map((t, i) => (
+              <li><SheetFrame src={t.src} alt={`Sheet ${t.id}, ${t.title}`} sheet={t.id} title={t.title} meta="Rev 1" widths={[240, 400]} sizes="(min-width: 64rem) 12rem, 30vw" ratio={[3, 2]} href={`${files.drawings.href}#page=${[3, 5, 7][i]}`} /></li>
+            ))}
           </ul>
         </div>
-      </div>
+      </article>
+    </section>
+
+    <section id="capabilities" class="wrap scroll-mt-6 pt-16 sm:pt-24">
+      <SectionTitle>{home.capabilities.kicker}</SectionTitle>
+      <H2>{home.capabilities.heading}</H2>
+      <FunFacts items={home.capabilities.items} />
+    </section>
+
+    <section id="other" class="wrap scroll-mt-6 pt-16 sm:pt-24">
+      <h3 class="mono-label mb-4 text-muted">Other work</h3>
+      <ul class="m-0 grid list-none gap-5 p-0">
+        {otherProjects.map((project) => <li><OtherProject {...project} external linkLabel="See the CityGo case study ↗" image={citygoImage} imageAlt="Illustration of the Istanbul skyline at sunset with a map pin" /></li>)}
+      </ul>
     </section>
 
     <ContactSection />

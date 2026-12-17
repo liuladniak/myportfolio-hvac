@@ -1,5 +1,5 @@
 ---
-interface Props { items: { icon: 'users' | 'globe' | 'clock' | 'book' | 'compass'; title: string; note: string }[] }
+interface Props { items: { icon: string; title: string; note: string }[] }
 const { items } = Astro.props;
 // Small line icons, drawn at 24px with the current text colour.
 const icons = {
@@ -8,12 +8,16 @@ const icons = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',
   book: '<path d="M4 5.500A2.500 2.500 0 0 1 6.500 3H20v15H6.500A2.500 2.500 0 0 0 4 20.500zM4 20.500A2.500 2.500 0 0 0 6.500 23H20v-5"/>',
   compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+  thermo: '<path d="M10 14.5V4.5a2 2 0 0 1 4 0v10a4 4 0 1 1-4 0z"/><path d="M12 9v7.5M16.5 6h3M16.5 9h2"/>',
+  hood: '<path d="M8 3h8v5l4 6H4l4-6zM4 14h16M7 18c0-1 1-1 1-2M12 19c0-1.200 1-1.200 1-2.400M17 18c0-1 1-1 1-2"/>',
+  duct: '<path d="M3 8h11a4 4 0 0 1 4 4v9M3 13h9a1 1 0 0 1 1 1v7M18 5v-2M21 8l1.500-1.500"/>',
+  sheet: '<rect x="3" y="4" width="18" height="15" rx="1"/><path d="M16 4v15M16 14h5M6 8h7M6 11h5M6 14h7"/>',
 };
 ---
 <ul class="m-0 mt-3 grid list-none gap-x-8 gap-y-8 p-0 sm:grid-cols-2 lg:grid-cols-4">
   {items.map((item) => (
     <li>
-      <svg aria-hidden="true" viewBox="0 0 24 24" class="mb-4 size-7 fill-none stroke-brand" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" set:html={icons[item.icon]} />
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="mb-4 size-7 fill-none stroke-brand" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" set:html={icons[item.icon as keyof typeof icons] ?? ''} />
       <p class="m-0 mb-1 text-base font-semibold leading-snug tracking-tight text-ink">{item.title}</p>
       <p class="m-0 text-[13px] leading-snug text-muted">{item.note}</p>
     </li>
