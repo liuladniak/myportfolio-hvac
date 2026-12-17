@@ -1,0 +1,13 @@
+---
+// A row of key numbers: 2 columns on phones, 4 from large screens.
+interface Props { stats: { value: string; unit: string; label: string }[] }
+const { stats } = Astro.props;
+---
+<ul class="m-0 grid list-none grid-cols-2 p-0 lg:grid-cols-4">
+  {stats.map((stat) => (
+    <li class="border-line px-5 py-4 sm:px-6 [&:nth-child(odd)]:border-r lg:border-r lg:last:border-r-0 [&:nth-child(-n+2)]:border-b lg:[&:nth-child(-n+2)]:border-b-0">
+      <p class="m-0 font-serif text-[clamp(1.5rem,2.6vw,2rem)] font-semibold leading-none tracking-tight text-ink">{stat.value}<span class="ml-1 font-sans text-sm font-medium text-muted">{stat.unit}</span></p>
+      <p class="m-0 mt-1.5 text-[13px] leading-snug text-muted">{stat.label}</p>
+    </li>
+  ))}
+</ul>

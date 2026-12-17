@@ -30,7 +30,7 @@ export const home = {
   tags: ["Portfolio", "HVAC design · Revit MEP"],
   tagline: "HVAC designer. Commercial buildings, from load calculation to an issued drawing set.",
   summary:
-    "I hold a ==Master's in Building and Civil Engineering (HVAC major)==. My featured project takes a full-service restaurant through the complete design: ==Carrier HAP loads==, rooftop unit selection, kitchen hood exhaust and make-up air, duct design and ==a Revit 2027 drawing set==, with controls and IECC compliance. Every software result is checked by hand.",
+    "==Master's in Building and Civil Engineering (HVAC major)==. Loads in Carrier HAP, models and drawing sets in ==Revit 2027==, US codes (IMC, IECC 2021).",
   skills: {
     label: "Tools",
     text: "Revit 2027 (MEP), Carrier HAP 6.4, COMcheck, Dynamo / Python, Excel",
@@ -42,22 +42,22 @@ export const home = {
       {
         icon: "thermo",
         title: "Loads & psychrometrics",
-        note: "Heating and cooling loads in Carrier HAP, ventilation to IMC / ASHRAE 62.1, part-load humidity checks.",
+        note: "Carrier HAP, ventilation, humidity checks.",
       },
       {
         icon: "hood",
         title: "Kitchen ventilation",
-        note: "Type I hood exhaust, grease duct and fan, make-up air and building air balance to IMC 506–508.",
+        note: "Type I hoods, grease exhaust, make-up air.",
       },
       {
         icon: "duct",
         title: "Equipment & air distribution",
-        note: "Rooftop unit selection, diffuser layout, duct sizing and static pressure for fan selection.",
+        note: "RTU selection, duct sizing, static pressure.",
       },
       {
         icon: "sheet",
         title: "Drawings & compliance",
-        note: "Revit drawing sets with schedules and details, sequence of operations, COMcheck for IECC 2021.",
+        note: "Revit sets, controls sequences, COMcheck.",
       },
     ],
   },
@@ -76,8 +76,8 @@ export const otherProjects = [
   {
     title: "CityGo",
     note: "Software · side project",
-    text: "A booking app for Istanbul city tours, with an admin dashboard for staff. Built end to end in React, Node.js and PostgreSQL.",
-    href: "https://portfolio.liuladniak.com/case-study",
+    text: "Tour booking app and staff dashboard, built end to end.",
+    href: "/projects/citygo",
   },
 ];
 
@@ -87,9 +87,9 @@ export const about = {
   kicker: "About & contact",
   heading: "About me",
   story: [
-    "I graduated in 2018 from Vinnytsia National Technical University with a Master's in Building and Civil Engineering (HVAC major), with honors.",
-    "Before moving into HVAC design, I worked in software: I built web applications and mentored more than 50 students in BrainStation's Software Engineering program. That work taught me to break large problems into checked steps, and to automate the repetitive ones. Today I use Dynamo and Python inside Revit for the same reason.",
-    "My restaurant project follows a full design workflow, from load calculation to a revised, issued drawing set, using US codes (IMC, IECC 2021) and industry tools. I am looking for an HVAC designer role where I can grow toward full mechanical design.",
+    "Master's in Building and Civil Engineering (HVAC major), with honors, Vinnytsia National Technical University, 2018.",
+    "Before HVAC I worked in software and mentored 50+ students at BrainStation. Now I use Dynamo and Python to speed up Revit work.",
+    "Looking for an HVAC designer role, growing toward full mechanical design.",
   ],
   portrait: {
     alt: "Liu Ladniak walking through a greenhouse entrance, seen from behind",

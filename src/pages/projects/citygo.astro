@@ -1,0 +1,94 @@
+---
+import { Picture } from 'astro:assets';
+import Button from '../../components/Button.astro';
+import Chips from '../../components/Chips.astro';
+import H2 from '../../components/H2.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import SiteFootnote from '../../components/SiteFootnote.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import Base from '../../layouts/Base.astro';
+import brand from '../../assets/citygo-brand.svg';
+import browse from '../../assets/citygo/browse.jpg';
+import detail from '../../assets/citygo/detail.jpg';
+import checkout from '../../assets/citygo/checkout.jpg';
+import dashboard from '../../assets/citygo/dashboard-home.jpg';
+import newBooking from '../../assets/citygo/new-booking.jpg';
+import team from '../../assets/citygo/team.jpg';
+
+// Short, screenshot-first summary of the software side project.
+const links = [
+  { label: 'Client app ↗', href: 'https://citygo.liuladniak.com' },
+  { label: 'Dashboard ↗', href: 'https://citygo-dashboard.liuladniak.com' },
+  { label: 'Source ↗', href: 'https://github.com/liuladniak/citygo' },
+];
+const facts = [
+  ['Role', 'Sole designer & developer'],
+  ['Apps', 'Client site · staff dashboard · API'],
+  ['Status', 'Live, demo data'],
+];
+const screens = [
+  { image: browse, title: 'Browse & search tours', alt: 'Tour listing with filters above a grid of tour cards' },
+  { image: detail, title: 'Tour details', alt: 'Tour page with photo gallery, key facts and available dates' },
+  { image: checkout, title: 'Three-step checkout', alt: 'Checkout with trip, details and payment steps beside a price summary' },
+  { image: dashboard, title: 'Staff dashboard', alt: 'Dashboard overview with booking stats, activity feed and tasks' },
+  { image: newBooking, title: 'New booking wizard', alt: 'Booking wizard on the guest details step with a live preview' },
+  { image: team, title: 'Team & guides', alt: 'Team directory with a guide profile open' },
+];
+const built = [
+  'Two React apps on one Node.js / PostgreSQL API',
+  'Stripe payments and booking availability',
+  'Python script for realistic demo data',
+  'Docker deployment pipeline',
+];
+---
+<Base title="CityGo" description="CityGo: a tour booking app and staff dashboard, built end to end. A software side project by Liu Ladniak.">
+  <SiteHeader pop compact>
+    <div class="grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
+      <div class="max-w-[36rem]">
+        <p class="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <a href="/" class="mono-label font-medium text-signature no-underline hover:underline">← Home</a>
+          <span class="mono-label text-muted">Software · side project</span>
+        </p>
+        <h1 class="display text-ink">CityGo</h1>
+        <p class="mb-6 mt-4 text-[clamp(1.0625rem,2vw,1.25rem)] leading-snug tracking-tight text-body">Online booking for Istanbul city tours, with a dashboard for agency staff.</p>
+        <div class="mb-6 flex flex-wrap gap-3">
+          {links.map((l, i) => <Button href={l.href} variant={i === 0 ? 'primary' : 'secondary'} external>{l.label}</Button>)}
+        </div>
+        <dl class="m-0 grid gap-x-6 gap-y-1.5 border-t border-line pt-4 text-sm sm:grid-cols-[4.5rem_1fr]">
+          {facts.map(([k, v]) => <><dt class="mono-label pt-0.5 text-muted">{k}</dt><dd class="m-0 text-ink">{v}</dd></>)}
+        </dl>
+      </div>
+      <figure class="card m-0 overflow-hidden">
+        <img src={brand.src} alt="Illustration of the Istanbul skyline at sunset with a map pin" width={brand.width} height={brand.height} class="block h-auto w-full" />
+      </figure>
+    </div>
+  </SiteHeader>
+
+  <main id="main">
+    <section class="wrap pt-12 sm:pt-16">
+      <SectionTitle>Screens</SectionTitle>
+      <H2>See it in action</H2>
+      <ul class="m-0 mt-6 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+        {screens.map((s) => (
+          <li>
+            <figure class="card m-0 overflow-hidden">
+              <Picture src={s.image} alt={s.alt} widths={[480, 800]} sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 92vw" formats={['avif', 'webp']} class="block aspect-[16/10] h-auto w-full object-cover object-top" />
+              <figcaption class="border-t border-line px-4 py-2.5 text-sm font-medium text-ink">{s.title}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="wrap pb-16 pt-14 sm:pb-24">
+      <SectionTitle>What I built</SectionTitle>
+      <div class="mt-6 grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+        <ul class="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
+          {built.map((b) => <li class="border-l-2 border-signature pl-3 text-[15px] leading-snug text-ink">{b}</li>)}
+        </ul>
+        <Chips items={['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Python', 'Stripe', 'Docker']} />
+      </div>
+    </section>
+  </main>
+  <SiteFootnote />
+</Base>

@@ -1,40 +1,34 @@
 ---
+import { Picture } from 'astro:assets';
 import Button from '../../components/Button.astro';
 import H2 from '../../components/H2.astro';
 import SectionTitle from '../../components/SectionTitle.astro';
 import SheetFrame from '../../components/SheetFrame.astro';
 import SiteFootnote from '../../components/SiteFootnote.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
+import StatRow from '../../components/StatRow.astro';
 import Base from '../../layouts/Base.astro';
+import render from '../../assets/render-3d.jpg';
 import { files, restaurant as r } from '../../data/restaurant';
 
 // Sheet images are 100 dpi renders of the issued Rev 1 PDF, named by sheet number.
 const sheetImages = import.meta.glob<{ default: ImageMetadata }>('../../assets/sheets/*.jpg', { eager: true });
 const sheetImage = (id: string) => sheetImages[`../../assets/sheets/${id}.jpg`].default;
-const contents = [
-  { id: 'brief', label: 'Brief' },
-  { id: 'challenges', label: 'Design challenges' },
-  { id: 'process', label: 'Process' },
-  { id: 'checks', label: 'How results were checked' },
-  { id: 'drawings', label: 'Drawings' },
-  { id: 'downloads', label: 'Downloads' },
-];
 ---
 <Base title={r.title} description={r.description}>
   <SiteHeader pop compact>
     <div class="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
-      <div class="max-w-[42rem]">
+      <div class="max-w-[40rem]">
         <p class="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1">
           <a href="/" class="mono-label font-medium text-signature no-underline hover:underline">← Home</a>
           <span class="mono-label text-muted">{r.kicker}</span>
         </p>
         <h1 class="display text-ink">{r.heading}</h1>
         <p class="mb-3 mt-4 text-[clamp(1.0625rem,2vw,1.25rem)] leading-snug tracking-tight text-body">{r.lead}</p>
-        <p class="mono-label mb-6 text-muted">{r.note}</p>
+        <p class="mb-6 max-w-[34rem] text-[13px] leading-snug text-muted">{r.brief} {r.note}</p>
         <div class="flex flex-wrap gap-3">
-          <Button href={files.drawings.href} external>Drawing set (PDF) ↗</Button>
-          <Button href={files.calcs.href} variant="secondary" external>Calc package ↗</Button>
-          <Button href={files.comcheck.href} variant="secondary" external>COMcheck ↗</Button>
+          <Button href={files.drawings.href} external>Drawings (PDF) ↗</Button>
+          <Button href="#downloads" variant="secondary">All downloads</Button>
         </div>
       </div>
       <!-- Project snapshot, laid out like a title block. -->
@@ -42,8 +36,8 @@ const contents = [
         <div class="border-b-2 border-ink px-4 py-2.5"><dt class="mono-label font-medium text-ink">Project snapshot</dt></div>
         {r.snapshot.map((row) => (
           <div class="grid grid-cols-[5.5rem_1fr] border-b border-line last:border-b-0">
-            <dt class="mono-label border-r border-line px-4 py-2.5 text-muted">{row.label}</dt>
-            <dd class="m-0 px-4 py-2.5 leading-snug text-ink">{row.value}</dd>
+            <dt class="mono-label border-r border-line px-4 py-2 text-muted">{row.label}</dt>
+            <dd class="m-0 px-4 py-2 leading-snug text-ink">{row.value}</dd>
           </div>
         ))}
       </dl>
@@ -51,75 +45,55 @@ const contents = [
   </SiteHeader>
 
   <main id="main">
-    <!-- Key numbers -->
-    <section class="wrap pt-10">
-      <ul class="card m-0 grid list-none grid-cols-2 p-0 lg:grid-cols-4">
-        {r.stats.map((stat) => (
-          <li class="border-line px-5 py-5 sm:px-6 [&:nth-child(odd)]:border-r lg:border-r lg:last:border-r-0 [&:nth-child(-n+2)]:border-b lg:[&:nth-child(-n+2)]:border-b-0">
-            <p class="m-0 font-serif text-[clamp(1.75rem,3vw,2.25rem)] font-semibold leading-none tracking-tight text-ink">{stat.value}<span class="ml-1 font-sans text-sm font-medium text-muted">{stat.unit}</span></p>
-            <p class="m-0 mt-2 text-[13px] leading-snug text-muted">{stat.label}</p>
-          </li>
-        ))}
-      </ul>
-      <nav aria-label="On this page" class="mt-6 flex flex-wrap gap-x-5 gap-y-1">
-        {contents.map((c, i) => <a href={`#${c.id}`} class="mono-label inline-flex min-h-11 items-center gap-1.5 text-body no-underline hover:text-brand"><span class="text-muted">{String(i + 1).padStart(2, '0')}</span>{c.label}</a>)}
-      </nav>
-    </section>
-
-    <section id="brief" class="wrap scroll-mt-20 pt-12 sm:pt-16">
-      <SectionTitle>01 · Brief</SectionTitle>
-      <H2>A real building type, designed from the ground up</H2>
-      <p class="max-w-[44rem] text-base leading-[1.8] text-body">{r.brief}</p>
+    <!-- 3D model view with key numbers -->
+    <section class="wrap pt-8">
+      <figure class="card-lift m-0 overflow-hidden">
+        <Picture src={render} alt="3D cutaway of the restaurant HVAC model: three rooftop units, supply and return ductwork, kitchen hood with grease duct and exhaust fans" widths={[640, 1024, 1600, 2200]} sizes="(min-width: 70rem) 66rem, 96vw" formats={['avif', 'webp']} loading="eager" class="block h-auto w-full bg-[#f8f5ee]" />
+        <figcaption class="border-t border-line"><StatRow stats={r.stats} /></figcaption>
+      </figure>
     </section>
 
     <section id="challenges" class="wrap scroll-mt-20 pt-16 sm:pt-20">
-      <SectionTitle>02 · Design challenges</SectionTitle>
+      <SectionTitle>01 · Design challenges</SectionTitle>
       <H2>Three problems that shaped the design</H2>
       <ol class="m-0 mt-6 grid list-none gap-5 p-0 lg:grid-cols-3">
         {r.challenges.map((c) => (
           <li class="card flex flex-col p-6">
-            <p class="mono-label m-0 mb-3 flex items-center gap-2 font-medium text-brand"><span class="rounded-full bg-brand px-2 py-0.5 text-white">{c.n}</span>Challenge</p>
+            <p class="mono-label m-0 mb-3"><span class="rounded-full bg-brand px-2 py-0.5 font-medium text-white">{c.n}</span></p>
             <h3 class="m-0 mb-3 text-lg font-semibold leading-snug tracking-tight text-ink">{c.title}</h3>
-            <p class="m-0 mb-4 text-[14px] leading-relaxed text-body">{c.problem}</p>
-            <p class="mono-label m-0 mb-1.5 border-t border-line pt-4 text-muted">Solution</p>
-            <p class="m-0 text-[14px] leading-relaxed text-ink">{c.solution}</p>
+            <p class="m-0 text-[14px] leading-relaxed text-muted">{c.problem}</p>
+            <p class="m-0 mt-3 border-t border-line pt-3 text-[14px] leading-relaxed text-ink"><span aria-hidden="true" class="mr-1 text-brand">→</span>{c.solution}</p>
           </li>
         ))}
       </ol>
     </section>
 
     <section id="process" class="wrap scroll-mt-20 pt-16 sm:pt-20">
-      <SectionTitle>03 · Process</SectionTitle>
-      <H2>From weather data to Revision 1</H2>
-      <ol class="m-0 mt-6 grid list-none gap-x-8 gap-y-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
-        {r.process.map((p, i) => (
-          <li class="border-t-2 border-ink pt-3">
-            <p class="m-0 mb-1 flex items-baseline gap-2"><span class="font-mono text-xs text-muted">{String(i + 1).padStart(2, '0')}</span><b class="text-base font-semibold tracking-tight text-ink">{p.step}</b></p>
-            <p class="m-0 text-[13px] leading-snug text-muted">{p.text}</p>
+      <SectionTitle>02 · Process</SectionTitle>
+      <H2>From loads to Revision 1</H2>
+      <ol class="m-0 mt-6 grid list-none grid-cols-2 gap-x-6 gap-y-4 p-0 sm:grid-cols-4 lg:grid-cols-8">
+        {r.process.map((step, i) => (
+          <li class="border-t-2 border-ink pt-2">
+            <span class="block font-mono text-xs text-muted">{String(i + 1).padStart(2, '0')}</span>
+            <b class="block text-sm font-semibold leading-snug tracking-tight text-ink">{step}</b>
           </li>
         ))}
       </ol>
-    </section>
-
-    <section id="checks" class="wrap scroll-mt-20 pt-16 sm:pt-20">
-      <SectionTitle>04 · Verification</SectionTitle>
-      <H2>How results were checked</H2>
-      <p class="-mt-2 mb-6 max-w-[44rem] text-base leading-[1.8] text-body">Software does the heavy calculation; every result is checked a second way before it goes on a drawing.</p>
-      <ul class="m-0 grid list-none gap-5 p-0 lg:grid-cols-3">
+      <ul class="m-0 mt-10 grid list-none gap-5 p-0 sm:grid-cols-3">
         {r.checks.map((c) => (
           <li class="border-l-2 border-signature pl-4">
-            <h3 class="m-0 mb-1.5 text-base font-semibold tracking-tight text-ink">{c.title}</h3>
-            <p class="m-0 text-[14px] leading-relaxed text-body">{c.text}</p>
+            <p class="mono-label m-0 mb-1 text-muted">Check</p>
+            <p class="m-0 text-base font-semibold tracking-tight text-ink">{c.title}</p>
+            <p class="m-0 text-[14px] leading-snug text-body">{c.text}</p>
           </li>
         ))}
       </ul>
     </section>
 
     <section id="drawings" class="wrap scroll-mt-20 pt-16 sm:pt-20">
-      <SectionTitle>05 · Drawings</SectionTitle>
+      <SectionTitle>03 · Drawings</SectionTitle>
       <H2>The issued set, Revision 1</H2>
-      <p class="-mt-2 mb-6 max-w-[44rem] text-base leading-[1.8] text-body">Eight 36 × 24 in sheets produced in Revit 2027. Select a sheet to open it in the PDF.</p>
-      <ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:gap-5 lg:grid-cols-4">
+      <ul class="m-0 mt-6 grid list-none grid-cols-2 gap-3 p-0 sm:gap-5 lg:grid-cols-4">
         {r.sheets.map((s, i) => (
           <li><SheetFrame src={sheetImage(s.id)} alt={`Sheet ${s.id}: ${s.title}`} sheet={s.id} title={s.title} meta="Rev 1" widths={[360, 540, 800]} sizes="(min-width: 64rem) 16rem, 46vw" href={`${files.drawings.href}#page=${i + 1}`} /></li>
         ))}
@@ -127,27 +101,25 @@ const contents = [
     </section>
 
     <section id="downloads" class="wrap scroll-mt-20 pt-16 sm:pt-20">
-      <SectionTitle>06 · Downloads</SectionTitle>
+      <SectionTitle>04 · Downloads</SectionTitle>
       <H2>Project documents</H2>
-      <ul class="card m-0 list-none p-0">
+      <ul class="m-0 mt-6 grid list-none gap-5 p-0 md:grid-cols-3">
         {r.downloads.map((d) => (
-          <li class="grid gap-3 border-t border-line px-5 py-5 first:border-t-0 sm:grid-cols-[1fr_auto] sm:items-center sm:px-6">
-            <div>
-              <p class="m-0 text-base font-semibold tracking-tight text-ink">{d.title}</p>
-              <p class="m-0 mt-0.5 max-w-[40rem] text-[14px] leading-snug text-body">{d.text}</p>
-              <p class="mono-label m-0 mt-1.5 text-muted">PDF · {d.pages} · {d.size}</p>
-            </div>
-            <div class="flex flex-wrap gap-2">
+          <li class="card flex flex-col p-5">
+            <p class="m-0 text-base font-semibold tracking-tight text-ink">{d.title}</p>
+            <p class="m-0 mt-1 text-[14px] leading-snug text-body">{d.text}</p>
+            <p class="mono-label m-0 mb-4 mt-2 text-muted">PDF · {d.pages} · {d.size}</p>
+            <div class="mt-auto flex flex-wrap gap-2">
               <Button href={d.href} variant="secondary" external>View ↗</Button>
               <Button href={d.href} download>Download</Button>
             </div>
           </li>
         ))}
       </ul>
-      <p class="mt-6 max-w-[44rem] text-[14px] leading-relaxed text-muted">{r.next}</p>
+      <p class="mt-6 text-[14px] text-muted">{r.next}</p>
     </section>
 
-    <section class="wrap pb-16 pt-16 sm:pb-24">
+    <section class="wrap pb-16 pt-14 sm:pb-24">
       <div class="card flex flex-wrap items-center justify-between gap-4 p-6 sm:p-8">
         <p class="m-0 font-serif text-[clamp(1.375rem,2.5vw,1.75rem)] font-medium leading-snug tracking-tight text-ink">Questions about this project? <em class="text-signature">Happy to walk through it.</em></p>
         <Button href="/about#contact">Get in touch</Button>
