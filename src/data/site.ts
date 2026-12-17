@@ -98,12 +98,12 @@ export const about = {
   kicker: "About & contact",
   heading: "About me",
   story: [
-    "Master's in Building and Civil Engineering, focused on building engineering systems. Main interests: HVAC, mechanical design and BIM.",
-    "Five years in the United States and Canada, so I know the North American work environment.",
-    "I like engineering fundamentals: understanding how building systems actually work.",
-    "Building my skills in Revit MEP and BIM coordination: HVAC integrated with the other disciplines, models and documentation.",
-    "Alongside engineering: Python, software and AI, used to automate repetitive tasks in engineering work.",
-    "Goal: a career that joins engineering fundamentals, mechanical design and digital tools.",
+    "I hold a Master's degree in Building and Civil Engineering, with a focus on building engineering systems. My main interests are HVAC, mechanical design and BIM. I am also interested in how software development and emerging technologies can improve engineering work.",
+    "Having lived in the United States & Canada for the past five years, I am familiar with the North American professional and cultural environment.",
+    "I have a strong interest in engineering fundamentals and understanding how building systems work.",
+    "I am developing my skills in Revit MEP,  BIM coordination and Mechanical Engineering. This includes learning how to integrate HVAC systems with other building disciplines and create technical models and documentation.",
+    "Alongside engineering, I enjoy exploring Python, software development and AI. I am particularly interested in using these tools to automate repetitive tasks and improve engineering workflows.",
+    "My goal is to build a career that combines engineering fundamentals, mechanical design and digital technologies.",
   ],
   portrait: {
     alt: "Liu Ladniak walking through a greenhouse entrance, seen from behind",
