@@ -11,7 +11,7 @@ export const site = {
     github: "https://github.com/liuladniak",
     linkedin: "https://www.linkedin.com/in/liuladniak/",
   },
-  status: "Open to HVAC design roles",
+  status: "Open to HVAC design & BIM roles",
   statusShort: "Open to work",
   // Path of the CV in public/. Set to null to hide every CV link until the PDF is added.
   cv: "/files/Liu-Ladniak_CV.pdf" as string | null,
@@ -69,7 +69,7 @@ export const home = {
   contact: {
     kicker: "Contact",
     heading: "Get in touch",
-    lead: "Hiring an HVAC designer?",
+    lead: "Hiring for HVAC design or BIM?",
     emphasis: "I’d be glad to talk.",
     text: "Email is the quickest way to reach me. I reply in English or Ukrainian.",
     imageAlt: "A paper plane flying along a dotted trail",
