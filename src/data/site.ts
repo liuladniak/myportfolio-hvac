@@ -98,9 +98,12 @@ export const about = {
   kicker: "About & contact",
   heading: "About me",
   story: [
-    "Master's in Building and Civil Engineering (HVAC major), with honors, Vinnytsia National Technical University, 2018.",
-    "Before HVAC I worked in software and mentored 50+ students at BrainStation. Now I use Dynamo and Python to speed up Revit work.",
-    "Looking for an HVAC designer role, growing toward full mechanical design.",
+    "Master's in Building and Civil Engineering, focused on building engineering systems. Main interests: HVAC, mechanical design and BIM.",
+    "Five years in the United States and Canada, so I know the North American work environment.",
+    "I like engineering fundamentals: understanding how building systems actually work.",
+    "Building my skills in Revit MEP and BIM coordination: HVAC integrated with the other disciplines, models and documentation.",
+    "Alongside engineering: Python, software and AI, used to automate repetitive tasks in engineering work.",
+    "Goal: a career that joins engineering fundamentals, mechanical design and digital tools.",
   ],
   portrait: {
     alt: "Liu Ladniak walking through a greenhouse entrance, seen from behind",
