@@ -14,7 +14,7 @@ export const site = {
   status: "Open to HVAC design roles",
   statusShort: "Open to work",
   // Path of the CV in public/. Set to null to hide every CV link until the PDF is added.
-  cv: null as string | null,
+  cv: "/files/Liu-Ladniak_CV.pdf" as string | null,
   availability: {
     location: "Toronto, Canada",
     setup: "remote / hybrid / open to relocation",
@@ -28,6 +28,9 @@ export const home = {
   description:
     "HVAC design portfolio of Liu Ladniak: loads, equipment selection, kitchen exhaust, duct design and a full Revit drawing set for a full-service restaurant.",
   tags: ["Portfolio", "HVAC design · Revit MEP"],
+  heroImage: {
+    alt: "Line illustration of a woman with long wavy hair, round glasses and a striped sweater, resting her chin on her hand",
+  },
   tagline: "HVAC designer. Commercial buildings, from load calculation to an issued drawing set.",
   summary:
     "==Master's in Building and Civil Engineering (HVAC major)==. Loads in Carrier HAP, models and drawing sets in ==Revit 2027==, US codes (IMC, IECC 2021).",
