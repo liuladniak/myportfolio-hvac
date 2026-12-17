@@ -46,7 +46,7 @@ export const citygo = {
     heading: "Milo, the AI tour assistant",
     intro: "Travellers ask in plain language; Milo answers and links to the right tour.",
     image: milo as ImageMetadata | null,
-    alt: "Milo chat window with a greeting, quick questions and an Ask Milo box",
+    alt: "Milo answering \"Can I swim on any tour?\" with beach options near Istanbul and a link to plan a private trip",
     points: [
       { title: "Grounded in live data", text: "The API picks matching tours from the database and sends them with the question, so Milo only suggests tours that exist." },
       { title: "Python AI service", text: "FastAPI service calling the Google Gemini API, with a system prompt that keeps answers short and on topic." },
