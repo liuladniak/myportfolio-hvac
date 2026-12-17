@@ -81,7 +81,7 @@ export const otherProjects = [
   {
     title: "CityGo",
     note: "Software · side project",
-    text: "Tour booking app and staff dashboard, built end to end.",
+    text: "Tour booking app with an AI chat assistant, plus a staff dashboard. Built end to end.",
     href: "/projects/citygo",
   },
 ];
