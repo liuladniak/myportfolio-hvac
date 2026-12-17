@@ -1,78 +1,83 @@
 ---
-import { Picture } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 import Button from '../../components/Button.astro';
 import Chips from '../../components/Chips.astro';
+import FeatureGrid from '../../components/FeatureGrid.astro';
 import H2 from '../../components/H2.astro';
+import Ledger from '../../components/Ledger.astro';
 import SectionTitle from '../../components/SectionTitle.astro';
 import SiteFootnote from '../../components/SiteFootnote.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
+import SystemDiagram from '../../components/SystemDiagram.astro';
 import Base from '../../layouts/Base.astro';
-import brand from '../../assets/citygo-brand.svg';
-import browse from '../../assets/citygo/browse.jpg';
-import detail from '../../assets/citygo/detail.jpg';
-import checkout from '../../assets/citygo/checkout.jpg';
-import dashboard from '../../assets/citygo/dashboard-home.jpg';
-import newBooking from '../../assets/citygo/new-booking.jpg';
-import team from '../../assets/citygo/team.jpg';
-
-// Short, screenshot-first summary of the software side project.
-const links = [
-  { label: 'Client app ↗', href: 'https://citygo.liuladniak.com' },
-  { label: 'Dashboard ↗', href: 'https://citygo-dashboard.liuladniak.com' },
-  { label: 'Source ↗', href: 'https://github.com/liuladniak/citygo' },
-];
-const facts = [
-  ['Role', 'Sole designer & developer'],
-  ['Apps', 'Client site · staff dashboard · API'],
-  ['Status', 'Live, demo data'],
-];
-const screens = [
-  { image: browse, title: 'Browse & search tours', alt: 'Tour listing with filters above a grid of tour cards' },
-  { image: detail, title: 'Tour details', alt: 'Tour page with photo gallery, key facts and available dates' },
-  { image: checkout, title: 'Three-step checkout', alt: 'Checkout with trip, details and payment steps beside a price summary' },
-  { image: dashboard, title: 'Staff dashboard', alt: 'Dashboard overview with booking stats, activity feed and tasks' },
-  { image: newBooking, title: 'New booking wizard', alt: 'Booking wizard on the guest details step with a live preview' },
-  { image: team, title: 'Team & guides', alt: 'Team directory with a guide profile open' },
-];
-const built = [
-  'Two React apps on one Node.js / PostgreSQL API',
-  'Stripe payments and booking availability',
-  'Python script for realistic demo data',
-  'Docker deployment pipeline',
-];
+import heroImage from '../../assets/citygo/hero.png';
+import { citygo as c } from '../../data/citygo';
+import { diagram } from '../../data/citygo-diagram';
 ---
-<Base title="CityGo" description="CityGo: a tour booking app and staff dashboard, built end to end. A software side project by Liu Ladniak.">
+<Base title="CityGo" description={c.description}>
   <SiteHeader pop compact>
-    <div class="grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
-      <div class="max-w-[36rem]">
+    <div class="grid items-center gap-10 md:grid-cols-12 md:gap-12">
+      <div class="md:col-span-7">
         <p class="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1">
           <a href="/" class="mono-label font-medium text-signature no-underline hover:underline">← Home</a>
           <span class="mono-label text-muted">Software · side project</span>
         </p>
         <h1 class="display text-ink">CityGo</h1>
-        <p class="mb-6 mt-4 text-[clamp(1.0625rem,2vw,1.25rem)] leading-snug tracking-tight text-body">Online booking for Istanbul city tours, with a dashboard for agency staff.</p>
-        <div class="mb-6 flex flex-wrap gap-3">
-          {links.map((l, i) => <Button href={l.href} variant={i === 0 ? 'primary' : 'secondary'} external>{l.label}</Button>)}
+        <p class="mt-4 max-w-[34rem] text-[clamp(1.0625rem,2vw,1.25rem)] leading-snug tracking-tight text-body">{c.lede}</p>
+        <p class="mb-0 mt-3 max-w-[34rem] text-[13px] leading-relaxed text-muted">{c.note}</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          {c.links.map((l, i) => i < 2
+            ? <Button href={l.href} variant={i === 0 ? 'primary' : 'secondary'} external>{l.label} ↗</Button>
+            : <a href={l.href} target="_blank" rel="noreferrer" class="inline-flex min-h-11 items-center px-3 font-medium text-muted hover:text-ink">{l.label} ↗</a>)}
         </div>
-        <dl class="m-0 grid gap-x-6 gap-y-1.5 border-t border-line pt-4 text-sm sm:grid-cols-[4.5rem_1fr]">
-          {facts.map(([k, v]) => <><dt class="mono-label pt-0.5 text-muted">{k}</dt><dd class="m-0 text-ink">{v}</dd></>)}
-        </dl>
       </div>
-      <figure class="card m-0 overflow-hidden">
-        <img src={brand.src} alt="Illustration of the Istanbul skyline at sunset with a map pin" width={brand.width} height={brand.height} class="block h-auto w-full" />
-      </figure>
+      <div class="md:col-span-5">
+        <Image src={heroImage} alt={c.heroAlt} widths={[480, 720, 1000]} sizes="(min-width: 48rem) 30rem, 92vw" loading="eager" class="block h-auto w-full" />
+      </div>
     </div>
+    <dl class="m-0 mt-10 grid grid-cols-2 overflow-hidden rounded-xl border border-line bg-white shadow-card md:grid-cols-4">
+      {c.facts.map(([k, v], i) => (
+        <div class:list={['border-line p-5', i % 2 === 1 && 'border-l', i > 1 && 'border-t md:border-t-0', i > 0 && 'md:border-l']}>
+          <dt class="mono-label text-muted">{k}</dt>
+          <dd class="m-0 mt-1.5 flex items-center gap-2 text-base font-semibold">{k === 'Status' && <i aria-hidden="true" class="size-2 rounded-full bg-[#34c759]"></i>}{v}</dd>
+        </div>
+      ))}
+    </dl>
   </SiteHeader>
 
   <main id="main">
     <section class="wrap pt-12 sm:pt-16">
+      <SectionTitle>Overview</SectionTitle>
+      <div class="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+        <div>
+          <h3 class="mono-label m-0 font-medium text-[#9c110d]">The problem</h3>
+          <p class="mt-2 text-[0.9375rem] leading-[1.7] text-body">{c.problem}</p>
+        </div>
+        <div>
+          <h3 class="mono-label m-0 font-medium text-brand">The response</h3>
+          <p class="mt-2 text-[0.9375rem] leading-[1.7] text-body">{c.response}</p>
+        </div>
+        <ul class="m-0 list-none gap-6 border-t border-line p-0 pt-5 sm:col-span-2 sm:grid sm:grid-cols-3">
+          {c.audiences.map(([who, what, color]) => (
+            <li class="mb-4 sm:mb-0">
+              <p class="m-0 flex items-center gap-2 text-base font-semibold"><i aria-hidden="true" class="size-2 rounded-full" style={`background:${color}`}></i>{who}</p>
+              <p class="m-0 mt-1 text-[13px] leading-snug text-muted">{what}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap pt-16 sm:pt-20">
       <SectionTitle>Screens</SectionTitle>
       <H2>See it in action</H2>
       <ul class="m-0 mt-6 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
-        {screens.map((s) => (
+        {c.screens.map((s) => (
           <li>
             <figure class="card m-0 overflow-hidden">
-              <Picture src={s.image} alt={s.alt} widths={[480, 800]} sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 92vw" formats={['avif', 'webp']} class="block aspect-[16/10] h-auto w-full object-cover object-top" />
+              <a href={s.image.src} target="_blank" rel="noreferrer" class="block" aria-label={`Open full size: ${s.title}`}>
+                <Picture src={s.image} alt={s.alt} widths={[480, 800]} sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 92vw" formats={['avif', 'webp']} class="block aspect-[16/10] h-auto w-full object-cover object-top" />
+              </a>
               <figcaption class="border-t border-line px-4 py-2.5 text-sm font-medium text-ink">{s.title}</figcaption>
             </figure>
           </li>
@@ -80,14 +85,33 @@ const built = [
       </ul>
     </section>
 
-    <section class="wrap pb-16 pt-14 sm:pb-24">
-      <SectionTitle>What I built</SectionTitle>
-      <div class="mt-6 grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-        <ul class="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
-          {built.map((b) => <li class="border-l-2 border-signature pl-3 text-[15px] leading-snug text-ink">{b}</li>)}
-        </ul>
-        <Chips items={['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Python', 'Stripe', 'Docker']} />
-      </div>
+    <section class="wrap pt-16 sm:pt-20">
+      <SectionTitle>Architecture</SectionTitle>
+      <H2>How it fits together</H2>
+      <p class="-mt-2 mb-8 max-w-[38rem] text-body">{c.architectureIntro}</p>
+      <SystemDiagram {...diagram} />
+    </section>
+
+    <FeatureGrid id="client" {...c.client} />
+    <FeatureGrid id="admin" {...c.admin} />
+
+    <section class="wrap pt-16 sm:pt-20">
+      <SectionTitle>Under the hood</SectionTitle>
+      <H2>How it's built</H2>
+      <div class="mt-3"><Ledger headers={['Area', 'Implementation']} rows={c.hood} /></div>
+      <div class="mt-6"><Chips items={c.chips} /></div>
+    </section>
+
+    <section class="wrap pb-16 pt-16 sm:pb-24 sm:pt-20">
+      <SectionTitle>What's next</SectionTitle>
+      <ul class="m-0 grid list-none gap-4 p-0 sm:grid-cols-3">
+        {c.next.map((n) => (
+          <li class="card p-5">
+            <h3 class="m-0 flex items-center gap-2 text-base font-semibold tracking-tight"><i aria-hidden="true" class="size-2 rounded-full" style={`background:${n.color}`}></i>{n.area}</h3>
+            <p class="mt-2 text-[13.5px] leading-relaxed text-body">{n.place}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   </main>
   <SiteFootnote />

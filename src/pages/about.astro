@@ -12,7 +12,7 @@ const links = [
   { label: 'Email', value: site.contact.email, href: `mailto:${site.contact.email}`, copy: site.contact.email },
   { label: 'GitHub', value: site.contact.github.replace('https://', ''), href: site.contact.github, copy: site.contact.github },
   { label: 'LinkedIn', value: site.contact.linkedin.replace('https://www.', ''), href: site.contact.linkedin, copy: site.contact.linkedin },
-  ...(site.cv ? [{ label: 'CV', value: 'Open the PDF', href: site.cv, copy: undefined, external: true }] : []),
+  ...(site.cv ? [{ label: 'CV', value: 'View the PDF', href: site.cv, copy: undefined, external: true, download: site.cv }] : []),
   { label: 'Project', value: 'Restaurant HVAC case study', href: '/projects/restaurant-hvac', copy: undefined, external: false },
   { label: 'Based', value: `${site.availability.location} · ${site.availability.setup}`, href: undefined, copy: undefined, external: false },
 ];
@@ -43,6 +43,7 @@ const links = [
                   <span class="text-sm font-medium">{link.value}</span>
                 </div>
               )}
+              {'download' in link && link.download && <a href={link.download} download class="mono-label mr-2 inline-flex min-h-11 items-center rounded-lg px-3 text-muted no-underline hover:bg-[var(--chip-bg)] hover:text-ink">Download ↓</a>}
               {link.copy && <CopyButton value={link.copy} showText class="mr-2 rounded-lg text-muted hover:bg-[var(--chip-bg)] hover:text-ink" />}
             </li>
           ))}
