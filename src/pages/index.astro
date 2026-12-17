@@ -29,7 +29,9 @@ const caseHref = '/projects/restaurant-hvac';
           {home.tags.map((tag, i) => <span class:list={['mono-label', i === 0 ? 'font-medium text-signature' : 'text-muted']}>{tag}</span>)}
         </p>
         <h1 class="display text-ink">{site.name}</h1>
-        <p class="mb-4 mt-3 text-[clamp(1.0625rem,2vw,1.25rem)] leading-snug tracking-tight text-body">{home.tagline}</p>
+        <p class="m-0 mt-3 text-[clamp(1.125rem,2.2vw,1.375rem)] font-semibold leading-snug tracking-tight text-ink">{home.roles.join(' · ')}</p>
+        <p class="mono-label m-0 mt-1.5 text-muted">{home.rolesSecondary.join(' · ')}</p>
+        <p class="mb-4 mt-4 text-[clamp(1.0625rem,2vw,1.25rem)] leading-snug tracking-tight text-body">{home.tagline}</p>
         <p class="mb-6 max-w-[34rem] text-base leading-[1.85] text-body" set:html={summary} />
         <div class="flex flex-wrap gap-3">
           <Button href={caseHref}>Read the case study</Button>
