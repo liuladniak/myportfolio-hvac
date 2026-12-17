@@ -31,9 +31,11 @@ export const home = {
   heroImage: {
     alt: "Line illustration of a woman with long wavy hair, round glasses and a striped sweater, resting her chin on her hand",
   },
-  tagline: "HVAC designer. Commercial buildings, from load calculation to an issued drawing set.",
+  roles: ["HVAC / Mechanical Design", "BIM", "MEP"],
+  rolesSecondary: ["Software Developer", "AI", "Python"],
+  tagline: "Commercial buildings, from load calculation to an issued drawing set.",
   summary:
-    "==Master's in Building and Civil Engineering (HVAC major)==. Loads in Carrier HAP, models and drawing sets in ==Revit 2027==, US codes (IMC, IECC 2021).",
+    "==Master's in Building and Civil Engineering (HVAC major)==.",
   skills: {
     label: "Tools",
     text: "Revit 2027 (MEP), Carrier HAP 6.4, COMcheck, Dynamo / Python, Excel",
