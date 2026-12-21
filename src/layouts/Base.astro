@@ -6,6 +6,7 @@ import '@fontsource/mrs-saint-delafield';
 import '../styles/global.css';
 import Guides from '../components/Guides.astro';
 import SiteBar from '../components/SiteBar.astro';
+import Analytics from '@vercel/analytics/astro';
 import { site } from '../data/site';
 
 interface Props { title: string; description: string }
@@ -38,6 +39,12 @@ const fullTitle = title.startsWith('Liu Ladniak') || title.endsWith('Liu Ladniak
         </script>
       </>
     )}
+    <script is:inline>
+      // Vercel Web Analytics: skip visits from a browser where localStorage 'va-disable' is set (the owner's own visits).
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      window.va('beforeSend', function (event) { return localStorage.getItem('va-disable') ? null : event; });
+    </script>
+    <Analytics />
   </head>
   <body>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:shadow-card">Skip to content</a>
