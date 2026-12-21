@@ -20,7 +20,7 @@ export const site = {
     setup: "remote / hybrid / open to relocation",
   },
   // Google Analytics ID for this site. Leave null until a separate property is created.
-  analyticsId: null as string | null,
+  analyticsId: "G-8LM2PSPNH4" as string | null,
 };
 
 export const home = {
